@@ -1,4 +1,6 @@
+
 import traceback
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -11,11 +13,16 @@ app = FastAPI(
     version="1.0.0"
 )
 
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://grd-ai.vercel.app"
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5174"],
-    allow_credentials=True,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -78,9 +85,10 @@ def chat(request: ChatRequest):
         )
 
     except Exception as e:
-        print("GEMINI ERROR:", repr(e))
+        print("AI SERVICE ERROR:", repr(e))
         traceback.print_exc()
+
         raise HTTPException(
             status_code=502,
             detail="AI service is temporarily unavailable. Please try again."
-    )
+        )
