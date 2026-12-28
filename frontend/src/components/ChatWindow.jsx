@@ -14,6 +14,10 @@ import {
   Award
 } from "lucide-react";
 
+// Backend API configuration
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+
 function ChatWindow({
   language,
   messages,
@@ -96,6 +100,7 @@ function ChatWindow({
     }
   };
 
+  // Send message to backend
   const sendMessage = async (text = input) => {
     const message = text.trim();
 
@@ -114,7 +119,7 @@ function ChatWindow({
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/chat",
+        `${API_BASE_URL}/api/chat`,
         {
           method: "POST",
           headers: {
