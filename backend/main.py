@@ -7,12 +7,15 @@ from pydantic import BaseModel
 
 from services.ai_service import generate_ai_response
 
+
 app = FastAPI(
     title="GRD AI Admission Assistant",
     description="AI-powered admission assistant for GRD Uttarakhand University",
     version="1.0.0"
 )
 
+
+# Frontend CORS configuration
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:5174",
@@ -22,17 +25,19 @@ ALLOWED_ORIGINS = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=False,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
+# Chat request model
 class ChatRequest(BaseModel):
     message: str
     language: str = "English"
 
 
+# Home endpoint
 @app.get("/")
 def home():
     return {
@@ -41,6 +46,7 @@ def home():
     }
 
 
+# Health check endpoint
 @app.get("/health")
 def health_check():
     return {
@@ -50,6 +56,7 @@ def health_check():
     }
 
 
+# Chat endpoint
 @app.post("/api/chat")
 def chat(request: ChatRequest):
 
@@ -59,7 +66,11 @@ def chat(request: ChatRequest):
             detail="Message cannot be empty."
         )
 
-    if request.language not in ["English", "Hindi", "Hinglish"]:
+    if request.language not in [
+        "English",
+        "Hindi",
+        "Hinglish"
+    ]:
         raise HTTPException(
             status_code=400,
             detail="Unsupported language."
@@ -78,7 +89,9 @@ def chat(request: ChatRequest):
             "answer": answer
         }
 
-    except RuntimeError:
+    except RuntimeError as e:
+        print("CONFIGURATION ERROR:", repr(e))
+
         raise HTTPException(
             status_code=503,
             detail="Gemini API key is not configured."
