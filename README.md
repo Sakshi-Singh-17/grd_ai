@@ -1,19 +1,20 @@
 # 🎓 GRD AI – University Admission Assistant
 
-An AI-powered University Admission Assistant designed for **GRD Uttarakhand University** to help students and parents access admission-related information through an interactive multilingual chatbot.
+An AI-powered multilingual admission assistant designed for **GRD Uttarakhand University**. It helps students and parents explore university programs, understand admission requirements, and find relevant admission information through an interactive AI chatbot.
 
-The system uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from university website content and PDF documents before generating responses using Google's Gemini API.
+The project uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from university website content and PDF documents before generating responses using Google's Gemini API.
 
 ## 🚀 Features
 
-- **AI-Powered Chatbot:** Answers university-related queries using Gemini AI.
-- **Multilingual Support:** English, Hindi and Hinglish.
-- **RAG-Based Knowledge Retrieval:** Retrieves relevant information from university website and PDF documents.
-- **Course Information:** Helps students explore available programs and eligibility.
-- **Admission Guidance:** Provides admission process and document-related information.
+- **AI-Powered Chatbot:** Provides admission-related responses using Google Gemini.
+- **Multilingual Support:** Supports English, Hindi, and Hinglish.
+- **RAG-Based Retrieval:** Retrieves relevant information from university website and PDF content using ChromaDB.
+- **Explore Programs:** Helps students discover available courses and eligibility information.
 - **Fee Structure:** Answers fee-related queries when verified information is available.
-- **Scholarship Information:** Helps students understand available scholarship information.
-- **Interactive UI:** Sidebar navigation, chat interface and Markdown-rendered responses.
+- **Scholarships:** Provides available scholarship information from the knowledge base.
+- **Admission Guide:** Helps students understand the admission process and required documents.
+- **Interactive Sidebar:** Provides topic-based navigation.
+- **Markdown Support:** Displays structured AI responses with formatted text, lists, and tables.
 
 ## 🛠️ Tech Stack
 
@@ -23,6 +24,7 @@ The system uses Retrieval-Augmented Generation (RAG) to retrieve relevant inform
 - JavaScript
 - CSS
 - React Markdown
+- Remark GFM
 - Lucide React
 
 ### Backend
@@ -39,15 +41,15 @@ The system uses Retrieval-Augmented Generation (RAG) to retrieve relevant inform
 
 1. Student enters a question through the React frontend.
 2. Frontend sends the question to the FastAPI backend.
-3. ChromaDB retrieves relevant university information.
-4. Retrieved context is passed to the Gemini API.
-5. Gemini generates a response based on the retrieved information.
-6. The answer is displayed in the chatbot interface.
+3. Backend retrieves relevant information from ChromaDB.
+4. Retrieved university context is passed to the Gemini API.
+5. Gemini generates a response based on the retrieved context.
+6. The response is returned to the frontend and displayed in the chatbot.
 
 ## 📁 Project Structure
 
 ```text
-GRD-AI-Admission-Agent/
+grd_ai/
 │
 ├── frontend/
 │   ├── src/
@@ -79,14 +81,16 @@ GRD-AI-Admission-Agent/
 └── README.md
 ```
 
+*Note: The structure above shows the main project files. Additional local files may also be present.*
+
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/GRD-AI-Admission-Agent.git
+git clone https://github.com/Sakshi-Singh-17/grd_ai.git
 
-cd GRD-AI-Admission-Agent
+cd grd_ai
 ```
 
 ### 2. Backend Setup
@@ -97,7 +101,7 @@ cd backend
 python -m venv venv
 ```
 
-Activate virtual environment:
+Activate the virtual environment.
 
 **Windows:**
 ```powershell
@@ -112,31 +116,40 @@ pip install -r requirements.txt
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file inside the backend folder.
+Create a `.env` file inside the `backend` directory.
+
+Add your Gemini configuration:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Never upload your actual API key to GitHub.
+**Security:** Never upload your actual `.env` file or API key to GitHub.
 
-### 4. Build Vector Database
+### 4. Build the Vector Database
+
+Run this command from the `backend` directory:
 
 ```bash
 python build_database.py
 ```
 
 This process:
-- Loads university website content.
+
+- Loads website content from JSONL files.
 - Loads extracted PDF content.
-- Splits text into smaller chunks.
+- Splits content into smaller text chunks.
 - Generates embeddings using Sentence Transformers.
-- Stores vectors in ChromaDB.
+- Stores the embeddings in ChromaDB.
 
-The vector database is generated locally inside `backend/chroma_db/`.
+The vector database is generated locally in:
 
-### 5. Start Backend Server
+```text
+backend/chroma_db/
+```
+
+### 5. Start the Backend Server
 
 ```bash
 uvicorn main:app --reload
@@ -144,19 +157,15 @@ uvicorn main:app --reload
 
 Backend URL:
 
-```text
 http://127.0.0.1:8000
-```
 
 API Documentation:
 
-```text
 http://127.0.0.1:8000/docs
-```
 
 ### 6. Frontend Setup
 
-Open a new terminal:
+Open a new terminal from the project root:
 
 ```bash
 cd frontend
@@ -168,43 +177,45 @@ npm run dev
 
 Open the local URL displayed by Vite, usually:
 
-```text
 http://localhost:5173
-```
 
 ## 🔐 Environment Variables
 
 | Variable | Description |
 |---|---|
-| GEMINI_API_KEY | Google Gemini API key |
-| GEMINI_MODEL | Gemini model name |
+| `GEMINI_API_KEY` | Google Gemini API key |
+| `GEMINI_MODEL` | Gemini model identifier |
 
 ## 📚 Knowledge Base
 
-The assistant uses university information collected from:
+The assistant uses university-related information collected from:
 
-- Official GRD University website: https://grdedu.in/
+- Official website: [GRD Uttarakhand University](https://grdedu.in/)
 - University PDF documents.
 - Extracted website and document content stored in JSONL format.
 
-Information availability depends on the collected and indexed source documents. Important admission details should be verified with the university.
+The knowledge base is used for retrieving relevant context before generating AI responses.
+
+Information availability depends on the collected and indexed documents. Important admission details, fees, eligibility, and deadlines should be confirmed with the university.
 
 ## 🔮 Future Improvements
 
 - Student admission enquiry management.
-- Database integration for student queries.
+- Database integration for student enquiries.
 - Improved document retrieval and source citations.
 - Admin dashboard for knowledge-base management.
-- Deployment of frontend and backend.
-- Improved response accuracy and evaluation.
+- Frontend and backend deployment.
+- Response accuracy evaluation and testing.
 
 ## 👩‍💻 Developer
 
 **Sakshi Singh**
 
-B.Tech Computer Science and Engineering (AI & ML)
+B.Tech – Computer Science and Engineering (AI & ML)
 
-GitHub: https://github.com/Sakshi-Singh-17
+GitHub: [Sakshi-Singh-17](https://github.com/Sakshi-Singh-17)
+
+**Project Repository:** [GRD AI – University Admission Assistant](https://github.com/Sakshi-Singh-17/grd_ai)
 
 ---
 
